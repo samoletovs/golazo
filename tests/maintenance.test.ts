@@ -132,6 +132,29 @@ beforeEach(() => { vi.useFakeTimers() })
 afterEach(() => { vi.useRealTimers() })
 
 describe('maintenance YouTube failure recovery', () => {
+  it('retains all 59 affected exercises and live outputs when the provider rejects the key', async () => {
+    const existing = Array.from({ length: 49 }, (_, i) => ({
+      id: `reported-${i}`, nameEn: 'Original fixture drill', descEn: 'Original fixture instructions',
+    }))
+    const { fs, files } = memoryFiles(existing)
+    const http = httpFixture([invalidKey])
+    const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
+    const result = await flush(task.run({ ...config, dryRun: false }))
+    const saved: { id: string }[] = JSON.parse(files.get(path.join(config.dataDir, 'exercises-generated.json')) || '[]')
+
+    expect(http.urls).toHaveLength(1)
+    expect(result.errors).toHaveLength(59)
+    expect(result.errors.every(error => error.includes('API_KEY_INVALID (HTTP 400)'))).toBe(true)
+    for (const exercise of existing) {
+      expect(saved).toContainEqual(exercise)
+      expect(result.errors.some(error => error.includes(`${exercise.id}:`))).toBe(true)
+    }
+    expect(saved).toHaveLength(59)
+    expect(result.added).toBe(10)
+    expect(result.updated).toBe(0)
+    expect(result.skipped).toBe(0)
+  })
+
   it('preserves every affected exercise and reports actionable credential errors', async () => {
     const { fs, files } = memoryFiles(Array.from({ length: 29 }, (_, i) => ({
       id: `fixture-${i}`, nameEn: 'Fixture drill', descEn: 'Fixture instructions',
@@ -236,6 +259,25 @@ describe('tracked maintenance data', () => {
     i18nDir: path.resolve('src', 'i18n'),
   }
   const readOnlyFs = { existsSync, readFileSync, writeFileSync: vi.fn() }
+
+  it('keeps the checked-in translations above the unchanged maintenance threshold', async () => {
+    const task = loadModule('tasks/i18n-completeness.cjs', { run: missingTask }, { fs: readOnlyFs }).exports
+    const result = await task.run(trackedConfig)
+    expect(result.errors).toEqual([])
+    expect(result.updated).toBe(5)
+  })
+
+  it.each(['et', 'lt'])('provides every English key and interpolation token in %s', lang => {
+    const reference: Record<string, string> = JSON.parse(readFileSync(path.join(trackedConfig.i18nDir, 'en.json'), 'utf8'))
+    const translated: Record<string, string> = JSON.parse(readFileSync(path.join(trackedConfig.i18nDir, `${lang}.json`), 'utf8'))
+    const tokens = (value: string) => (value.match(/\{\{[^}]+\}\}/g) || []).sort()
+    for (const [key, value] of Object.entries(reference)) {
+      expect(translated[key], `${lang}: missing ${key}`).toBeTruthy()
+      expect(tokens(translated[key]), `${lang}: interpolation mismatch for ${key}`).toEqual(tokens(value))
+    }
+    expect(translated['teamChallenges.howItWorks']).not.toBe(reference['teamChallenges.howItWorks'])
+    expect(translated['coach.dashboard.title']).not.toBe(reference['coach.dashboard.title'])
+  })
 
   it('validates all tracked teams without deleting incomplete clubs to pass the gate', async () => {
     const task = loadModule('tasks/team-registry.cjs', { run: missingTask }, { fs: readOnlyFs }).exports
