@@ -12,6 +12,12 @@ remain compatible during rollout. The API version and key authentication stay
 unchanged. Without both `AZURE_OPENAI_ENDPOINT` and `AZURE_OPENAI_KEY`, the
 existing unconfigured-coach response is returned without making a model call.
 
+## Diagram maintenance
+
+Update the [solution flow](README.md#solution-flow) in the same PR when a depicted
+trigger, decision, handoff, store or outcome changes. Check its source links and
+preview the diagram. An internal refactor that changes neither needs no redraw.
+
 ## Project
 
 Golazo is a mobile-first gamified football development platform. The confirmed
