@@ -10,7 +10,7 @@
  *   2. i18n-completeness   — check translation coverage
  *   3. team-registry       — validate all team data (ingests approved discoveries)
  *   4. team-health         — check URLs and staleness (optional — slow)
- *   5. exercise-registry   — enrich exercises with YouTube videos
+ *   5. exercise-registry   — verify video links, enrich exercises with YouTube videos
  *   6. content             — publish queued content
  *   7. cosmos-sync         — sync validated teams to Cosmos DB
  *
@@ -28,7 +28,8 @@ const fs = require('fs')
 const path = require('path')
 
 /**
- * @typedef {{ added: number, updated: number, skipped: number, errors: string[] }} TaskResult
+ * @typedef {{ added: number, updated: number, skipped: number, errors: string[], warnings?: string[], providerUnavailable?: number }} TaskResult
+ *   errors fail the run; warnings (e.g. an unavailable external provider) are reported but do not.
  * @typedef {{ name: string, run: (config: object) => Promise<TaskResult> }} TaskModule
  */
 
@@ -108,10 +109,19 @@ async function main(config) {
 
       const elapsed = ((Date.now() - taskStart) / 1000).toFixed(1)
       console.log(`│  Added: ${result.added}  Updated: ${result.updated}  Skipped: ${result.skipped}`)
+      if (result.providerUnavailable) console.log(`│  Skipped (provider unavailable): ${result.providerUnavailable}`)
       if (result.errors.length > 0) {
         hasTaskErrors = true
         console.log(`│  Errors: ${result.errors.length}`)
-        result.errors.forEach(e => console.log(`│    ⚠ ${e}`))
+        result.errors.forEach(e => console.log(`│    ✗ ${e}`))
+      }
+      const warnings = result.warnings || []
+      if (warnings.length > 0) {
+        console.log(`│  Warnings (do not fail the run): ${warnings.length}`)
+        warnings.forEach(w => {
+          console.log(`│    ⚠ WARNING: ${w}`)
+          annotateWarning(task.name, w)
+        })
       }
       console.log(`└── Done (${elapsed}s)\n`)
     } catch (err) {
@@ -128,8 +138,15 @@ async function main(config) {
   console.log('  Summary')
   console.log('───────────────────────────────────────────────')
   for (const [name, result] of results) {
-    const status = result.errors.length > 0 ? '⚠' : '✓'
-    console.log(`  ${status} ${name}: +${result.added} added, ${result.updated} updated, ${result.skipped} skipped`)
+    const warnings = result.warnings || []
+    const status = result.errors.length > 0 ? '✗' : warnings.length > 0 ? '⚠' : '✓'
+    const unavailable = result.providerUnavailable ? `, ${result.providerUnavailable} skipped: provider unavailable` : ''
+    console.log(`  ${status} ${name}: +${result.added} added, ${result.updated} updated, ${result.skipped} skipped${unavailable}`)
+  }
+  const allWarnings = [...results].flatMap(([name, result]) => (result.warnings || []).map(w => `${name}: ${w}`))
+  if (allWarnings.length > 0) {
+    console.log(`\n  ⚠ ${allWarnings.length} warning(s) — the run still passes:`)
+    allWarnings.forEach(w => console.log(`    ⚠ ${w}`))
   }
   if (hasTaskErrors) console.log(`\n  ❌ Some tasks reported errors`)
   if (hasFatalErrors) console.log(`\n  ❌ Some tasks crashed (fatal)`)
@@ -139,7 +156,16 @@ async function main(config) {
   // Generate maintenance report
   const report = generateReport(results, totalElapsed, config)
 
+  // Warnings are reported above but never fail the run; only errors do.
   if (hasFatalErrors || report.summary.totalErrors > 0) process.exitCode = 1
+}
+
+/** Surface a warning as a GitHub Actions annotation so it shows on the run page */
+function annotateWarning(taskName, message) {
+  if (process.env.GITHUB_ACTIONS !== 'true') return
+  const escapeData = s => String(s).replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A')
+  const escapeProperty = s => escapeData(s).replace(/:/g, '%3A').replace(/,/g, '%2C')
+  console.log(`::warning title=${escapeProperty(`Maintenance warning: ${taskName}`)}::${escapeData(message)}`)
 }
 
 /** Write data/maintenance-report.json with run results */
@@ -153,7 +179,10 @@ function generateReport(results, elapsed, config) {
     elapsedSeconds: parseFloat(elapsed),
     discoveryCount: null,
     tasks: {},
-    summary: { totalAdded: 0, totalUpdated: 0, totalSkipped: 0, totalErrors: 0 },
+    summary: {
+      totalAdded: 0, totalUpdated: 0, totalSkipped: 0, totalErrors: 0,
+      totalWarnings: 0, totalProviderUnavailable: 0,
+    },
   }
 
   const discoveriesPath = path.join(config.dataDir, 'federation-discoveries.json')
@@ -169,16 +198,22 @@ function generateReport(results, elapsed, config) {
   }
 
   for (const [name, result] of reportResults) {
+    const warnings = result.warnings || []
+    const providerUnavailable = result.providerUnavailable || 0
     report.tasks[name] = {
       added: result.added,
       updated: result.updated,
       skipped: result.skipped,
       errors: result.errors,
+      warnings,
+      providerUnavailable,
     }
     report.summary.totalAdded += result.added
     report.summary.totalUpdated += result.updated
     report.summary.totalSkipped += result.skipped
     report.summary.totalErrors += result.errors.length
+    report.summary.totalWarnings += warnings.length
+    report.summary.totalProviderUnavailable += providerUnavailable
   }
 
   const reportPath = path.join(config.dataDir, 'maintenance-report.json')

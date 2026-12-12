@@ -77,9 +77,15 @@ artifacts before rerunning; they are snapshots, not automatically approved chang
 If discoveries cannot be counted, the report retains all collected task errors and
 adds a reporting error with an explicitly unknown count, rather than losing the report.
 
-Video enrichment requires a valid `YOUTUBE_API_KEY`. Credential/quota failures stop
-repeated requests, but every affected exercise remains listed in the report, including
-newly generated candidates. Transport/5xx failures receive at most three attempts.
+Every run first checks that existing video links still resolve: a video that was
+removed, made private or rejected is a broken link, which is an error and fails the run.
+Video checks and enrichment need a valid `YOUTUBE_API_KEY`. When YouTube itself is
+unavailable (missing or rejected key, quota exhausted, HTTP 400/403, or 429/5xx,
+timeout or transport failures after at most three attempts), the first failure stops
+further requests and the remaining video checks are skipped. This is reported as one
+warning naming the cause and a "skipped: provider unavailable" count in the run log,
+as a GitHub Actions annotation, in the job summary and in the Telegram message. It does
+not fail the run. Newly generated candidates are still kept, without a video.
 Generated exercise files are maintenance candidates, not yet part of the app's
 curated exercise export.
 
@@ -87,6 +93,23 @@ Translation coverage and missing club colors remain real data-quality errors; do
 lower the coverage threshold or invent colors to make maintenance green. Notifications
 capture the report before PR creation restores the checkout, and validate its run ID,
 attempt, and source SHA. No prior report is treated as evidence of a successful run.
+
+The September 20, 2026 run ([35505088773](https://github.com/samoletovs/golazo/actions/runs/35505088773))
+reported 221 missing keys in each of Estonian and Lithuanian, 11 clubs without
+colors, and one `API_KEY_INVALID` response affecting 59 exercise searches. The
+translation gaps are filled, and the 11 club palettes were sampled from their
+existing tournament badge images or the club's own logo on September 21.
+`colorsSource` records each source; these are display palettes, not certified kit
+specifications. Only color values and source URLs are retained, not copied logos
+or external training text. AFA Olaine's dead logo URL now points to its own site.
+
+The invalid YouTube credential is a separate operational problem. The repository
+cannot repair a rejected GitHub Actions secret. Since December 2026 (owner decision in
+[#8](https://github.com/samoletovs/golazo/issues/8)), an unavailable provider is a
+warning rather than a failed run, so that the rest of maintenance can run. The
+`YOUTUBE_API_KEY` secret is still rejected, so video-link validation and enrichment are
+paused until an authorized maintainer replaces it with a valid YouTube Data API v3 key.
+Until then, each run shows the `API_KEY_INVALID` warning.
 
 Offline regression tests (no credentials, network calls, or fixture files needed):
 
