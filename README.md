@@ -3,6 +3,23 @@
 golazo is a mobile-first football-development app for logging training and
 matches, following curated exercises, and visualizing progress.
 
+## Solution flow
+
+A player can log a session without waiting for the network. The same saved
+activity feeds the progress view. Saving triggers a best-effort upload, not a
+guarantee that an offline session will sync later.
+
+```mermaid
+flowchart TD
+    Player["Log training or a match"] --> State["Update the player's activity log"]
+    State --> Local["Save in this browser"]
+    State --> Progress["Calculate XP and show progress"]
+    State -->|After a save| Cloud["Try uploading to the API"]
+```
+
+Follow the [activity store and sync](src/contexts/AppContext.tsx),
+[XP rules](src/engine/xp.ts) and [progress view](src/pages/ProgressPage.tsx).
+
 ## Research question
 
 golazo tests the NauroLabs question **"What's worth selling?"** It asks whether
