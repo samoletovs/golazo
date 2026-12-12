@@ -766,5 +766,189 @@
     "methodology": "uefa",
     "source": "generated",
     "createdAt": "2026-09-06T10:06:14.857Z"
+  },
+  {
+    "id": "gen-phys-coordination-d2",
+    "nameKey": "ex.gen.gen-phys-coordination-d2",
+    "descriptionKey": "ex.gen.gen-phys-coordination-d2.desc",
+    "nameEn": "Coordination — Intermediate",
+    "descEn": "Practice coordination for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "coordination",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-coordination-d3",
+    "nameKey": "ex.gen.gen-phys-coordination-d3",
+    "descriptionKey": "ex.gen.gen-phys-coordination-d3.desc",
+    "nameEn": "Coordination — Advanced",
+    "descEn": "Practice coordination for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "coordination",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-balance-d1",
+    "nameKey": "ex.gen.gen-phys-balance-d1",
+    "descriptionKey": "ex.gen.gen-phys-balance-d1.desc",
+    "nameEn": "Balance — Beginner",
+    "descEn": "Practice balance for 5 minutes. 10 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "balance",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-balance-d2",
+    "nameKey": "ex.gen.gen-phys-balance-d2",
+    "descriptionKey": "ex.gen.gen-phys-balance-d2.desc",
+    "nameEn": "Balance — Intermediate",
+    "descEn": "Practice balance for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "balance",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-balance-d3",
+    "nameKey": "ex.gen.gen-phys-balance-d3",
+    "descriptionKey": "ex.gen.gen-phys-balance-d3.desc",
+    "nameEn": "Balance — Advanced",
+    "descEn": "Practice balance for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "balance",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-flexibility-d1",
+    "nameKey": "ex.gen.gen-phys-flexibility-d1",
+    "descriptionKey": "ex.gen.gen-phys-flexibility-d1.desc",
+    "nameEn": "Flexibility — Beginner",
+    "descEn": "Practice flexibility for 5 minutes. 10 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "flexibility",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-flexibility-d2",
+    "nameKey": "ex.gen.gen-phys-flexibility-d2",
+    "descriptionKey": "ex.gen.gen-phys-flexibility-d2.desc",
+    "nameEn": "Flexibility — Intermediate",
+    "descEn": "Practice flexibility for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "flexibility",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-flexibility-d3",
+    "nameKey": "ex.gen.gen-phys-flexibility-d3",
+    "descriptionKey": "ex.gen.gen-phys-flexibility-d3.desc",
+    "nameEn": "Flexibility — Advanced",
+    "descEn": "Practice flexibility for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "flexibility",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-strength-d1",
+    "nameKey": "ex.gen.gen-phys-strength-d1",
+    "descriptionKey": "ex.gen.gen-phys-strength-d1.desc",
+    "nameEn": "Strength — Beginner",
+    "descEn": "Practice strength for 5 minutes. 10 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "strength",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
+  },
+  {
+    "id": "gen-phys-strength-d2",
+    "nameKey": "ex.gen.gen-phys-strength-d2",
+    "descriptionKey": "ex.gen.gen-phys-strength-d2.desc",
+    "nameEn": "Strength — Intermediate",
+    "descEn": "Practice strength for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "strength",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-12T14:45:36.140Z"
   }
 ]

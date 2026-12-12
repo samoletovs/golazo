@@ -1,104 +1,69 @@
 {
-  "generatedAt": "2026-09-06T10:06:17.115Z",
+  "generatedAt": "2026-12-12T14:45:36.144Z",
+  "runId": "48987218835",
+  "runAttempt": "1",
+  "sourceSha": "e87459bc8565d753778e2f02e51c9ca8ce4156b6",
   "mode": "live",
-  "elapsedSeconds": 24.3,
+  "elapsedSeconds": 12.6,
+  "discoveryCount": 127,
   "tasks": {
     "federation-scanner": {
-      "added": 0,
+      "added": 19,
       "updated": 0,
       "skipped": 0,
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "providerUnavailable": 0
     },
     "i18n-completeness": {
       "added": 0,
       "updated": 5,
       "skipped": 0,
-      "errors": [
-        "et: 88.4% coverage (below 90% threshold, 221 keys missing)",
-        "lt: 88.4% coverage (below 90% threshold, 221 keys missing)"
-      ]
+      "errors": [],
+      "warnings": [],
+      "providerUnavailable": 0
     },
     "team-registry": {
       "added": 0,
       "updated": 58,
       "skipped": 0,
-      "errors": [
-        "LV/RFK: missing 'colors'",
-        "LV/FS Leevon: missing 'colors'",
-        "LV/BJFK Pārdaugava: missing 'colors'",
-        "LV/Jēkabpils SS: missing 'colors'",
-        "LV/AFA Olaine: missing 'colors'",
-        "LV/FK Dinamo Riga: missing 'colors'",
-        "LV/FK Laos: missing 'colors'",
-        "LV/FKD Bites: missing 'colors'",
-        "LV/Saldus SS: missing 'colors'",
-        "LV/Futbola Skola: missing 'colors'",
-        "LT/FK Akmenės Cementas: missing 'colors'"
-      ]
+      "errors": [],
+      "warnings": [],
+      "providerUnavailable": 0
     },
     "exercise-registry": {
       "added": 10,
       "updated": 0,
       "skipped": 0,
-      "errors": [
-        "Video search failed for tech-06: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for phys-06: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tech-07: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tech-08: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tech-09: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tech-10: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for phys-07: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for phys-08: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for phys-09: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for phys-10: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tact-06: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tact-07: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for tact-08: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for ment-06: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for ment-07: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for know-03: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for know-03b: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for know-04: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for know-05: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-weakFoot-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-weakFoot-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shooting-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shooting-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shooting-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shortPass-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shortPass-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-shortPass-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-longPass-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-longPass-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-longPass-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-volleys-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-volleys-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-volleys-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-headers-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-headers-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-headers-d3: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-turns-d1: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-turns-d2: YouTube API: API key not valid. Please pass a valid API key.",
-        "Video search failed for gen-tech-turns-d3: YouTube API: API key not valid. Please pass a valid API key."
-      ]
+      "errors": [],
+      "warnings": [
+        "YouTube video checks skipped for 94 exercises (provider unavailable): YouTube API: API_KEY_INVALID (HTTP 400) — replace the YOUTUBE_API_KEY GitHub Actions secret with a valid YouTube Data API v3 key. Video-link validation and enrichment are paused until the YouTube API works again."
+      ],
+      "providerUnavailable": 94
     },
     "content": {
       "added": 0,
       "updated": 0,
       "skipped": 0,
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "providerUnavailable": 0
     },
     "cosmos-sync": {
       "added": 0,
       "updated": 0,
       "skipped": 0,
-      "errors": []
+      "errors": [],
+      "warnings": [],
+      "providerUnavailable": 0
     }
   },
   "summary": {
-    "totalAdded": 10,
+    "totalAdded": 29,
     "totalUpdated": 63,
     "totalSkipped": 0,
-    "totalErrors": 52
+    "totalErrors": 0,
+    "totalWarnings": 1,
+    "totalProviderUnavailable": 94
   }
 }
