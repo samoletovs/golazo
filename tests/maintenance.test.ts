@@ -28,7 +28,10 @@ const config = {
   },
 }
 
-interface TaskResult { added: number; updated: number; skipped: number; errors: string[] }
+interface TaskResult {
+  added: number; updated: number; skipped: number; errors: string[]
+  warnings?: string[]; providerUnavailable?: number
+}
 interface Video { videoId: string; channelTitle: string }
 interface Report {
   runId: string
@@ -37,7 +40,7 @@ interface Report {
   mode: string
   discoveryCount: number | null
   tasks: Record<string, TaskResult>
-  summary: { totalAdded: number; totalErrors: number }
+  summary: { totalAdded: number; totalErrors: number; totalWarnings?: number; totalProviderUnavailable?: number }
 }
 const emptyResult = (): TaskResult => ({ added: 0, updated: 0, skipped: 0, errors: [] })
 const missingTask = async (_config: typeof config): Promise<TaskResult> => { throw new Error('Task export missing') }
@@ -132,7 +135,7 @@ beforeEach(() => { vi.useFakeTimers() })
 afterEach(() => { vi.useRealTimers() })
 
 describe('maintenance YouTube failure recovery', () => {
-  it('retains all 59 affected exercises and live outputs when the provider rejects the key', async () => {
+  it('warns instead of failing and retains all 59 affected exercises when the provider rejects the key', async () => {
     const existing = Array.from({ length: 49 }, (_, i) => ({
       id: `reported-${i}`, nameEn: 'Original fixture drill', descEn: 'Original fixture instructions',
     }))
@@ -143,19 +146,17 @@ describe('maintenance YouTube failure recovery', () => {
     const saved: { id: string }[] = JSON.parse(files.get(path.join(config.dataDir, 'exercises-generated.json')) || '[]')
 
     expect(http.urls).toHaveLength(1)
-    expect(result.errors).toHaveLength(59)
-    expect(result.errors.every(error => error.includes('API_KEY_INVALID (HTTP 400)'))).toBe(true)
-    for (const exercise of existing) {
-      expect(saved).toContainEqual(exercise)
-      expect(result.errors.some(error => error.includes(`${exercise.id}:`))).toBe(true)
-    }
+    expect(result.errors).toEqual([])
+    expect(result.warnings).toEqual([expect.stringContaining('API_KEY_INVALID (HTTP 400)')])
+    expect(result.providerUnavailable).toBe(59)
+    for (const exercise of existing) expect(saved).toContainEqual(exercise)
     expect(saved).toHaveLength(59)
     expect(result.added).toBe(10)
     expect(result.updated).toBe(0)
     expect(result.skipped).toBe(0)
   })
 
-  it('preserves every affected exercise and reports actionable credential errors', async () => {
+  it('preserves every affected exercise and names the rejected credential in one warning', async () => {
     const { fs, files } = memoryFiles(Array.from({ length: 29 }, (_, i) => ({
       id: `fixture-${i}`, nameEn: 'Fixture drill', descEn: 'Fixture instructions',
     })))
@@ -163,12 +164,13 @@ describe('maintenance YouTube failure recovery', () => {
     const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
     const result = await flush(task.run({ ...config, dryRun: false }))
     expect(http.urls).toHaveLength(1)
-    expect(result.errors).toHaveLength(39)
-    expect(result.errors.join('\n')).toContain('fixture-28')
-    expect(result.errors.filter(error => error.includes('gen-'))).toHaveLength(10)
-    expect(result.errors.join('\n')).toContain('API_KEY_INVALID')
-    expect(result.errors.join('\n')).toContain('YOUTUBE_API_KEY GitHub Actions secret')
-    expect(result.errors.join('\n')).not.toContain(config.youtubeApiKey)
+    expect(result.errors).toEqual([])
+    expect(result.providerUnavailable).toBe(39)
+    expect(result.warnings).toHaveLength(1)
+    expect(result.warnings?.[0]).toContain('39 exercises')
+    expect(result.warnings?.[0]).toContain('API_KEY_INVALID')
+    expect(result.warnings?.[0]).toContain('YOUTUBE_API_KEY GitHub Actions secret')
+    expect(result.warnings?.[0]).not.toContain(config.youtubeApiKey)
     expect(result.updated).toBe(0)
     expect(result.added).toBe(10)
     expect(fs.writeFileSync).toHaveBeenCalledTimes(2)
@@ -180,13 +182,51 @@ describe('maintenance YouTube failure recovery', () => {
     ]))
   })
 
-  it('reports creation-phase failures even when there is nothing to enrich', async () => {
+  it('reports creation-phase provider failures as a warning even when there is nothing to enrich', async () => {
     const { fs } = memoryFiles()
     const http = httpFixture([invalidKey])
     const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
     const result = await flush(task.run(config))
-    expect(result.errors).toHaveLength(10)
+    expect(result.errors).toEqual([])
+    expect(result.warnings).toEqual([expect.stringContaining('API_KEY_INVALID')])
+    expect(result.providerUnavailable).toBe(10)
     expect(http.urls).toHaveLength(1)
+  })
+
+  it('warns without touching data when no YouTube key is configured', async () => {
+    const { fs } = memoryFiles([{ id: 'fixture-0', nameEn: 'Fixture drill', descEn: 'Fixture instructions' }])
+    const http = httpFixture([{ body: goodVideo }])
+    const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
+    const result = await flush(task.run({ ...config, youtubeApiKey: '', dryRun: false }))
+    expect(result.errors).toEqual([])
+    expect(result.warnings).toEqual([expect.stringContaining('YOUTUBE_API_KEY not set')])
+    expect(result.providerUnavailable).toBe(1)
+    expect(http.urls).toHaveLength(0)
+    expect(fs.writeFileSync).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    { label: 'removed or never existed', items: [] },
+    { label: 'private', items: [{ id: 'gone0000000', status: { uploadStatus: 'processed', privacyStatus: 'private' } }] },
+    { label: 'a rejected upload', items: [{ id: 'gone0000000', status: { uploadStatus: 'rejected', privacyStatus: 'public' } }] },
+  ])('fails a mapped video link that is $label while the API works', async ({ items }) => {
+    const { fs, files } = memoryFiles([
+      { id: 'fixture-broken', nameEn: 'Broken drill', descEn: 'Fixture instructions' },
+      { id: 'fixture-live', nameEn: 'Live drill', descEn: 'Fixture instructions', videoUrl: 'https://www.youtube.com/watch?v=live0000000' },
+    ])
+    files.set(path.join(config.dataDir, 'exercise-videos.json'), JSON.stringify({
+      'fixture-broken': { videoUrl: 'https://www.youtube.com/watch?v=gone0000000' },
+    }))
+    const http = httpFixture([
+      { body: { items: [...items, { id: 'live0000000', status: { uploadStatus: 'processed', privacyStatus: 'public' } }] } },
+      { body: goodVideo },
+    ])
+    const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
+    const result = await flush(task.run(config))
+    expect(http.urls[0]).toContain('/youtube/v3/videos?')
+    expect(result.errors).toEqual([expect.stringMatching(/^Broken video link for fixture-broken: .*gone0000000/)])
+    expect(result.warnings).toEqual([])
+    expect(result.providerUnavailable).toBe(0)
   })
 
   it('does not retry daily quota exhaustion', async () => {
@@ -241,12 +281,17 @@ describe('maintenance YouTube failure recovery', () => {
     files.set(path.join(config.dataDir, 'exercise-videos.json'), JSON.stringify({
       'fixture-cached': { videoUrl: 'https://www.youtube.com/watch?v=cached' },
     }))
-    const http = httpFixture([{ body: goodVideo }])
+    const http = httpFixture([
+      { body: { items: [{ id: 'cached', status: { uploadStatus: 'processed', privacyStatus: 'public' } }] } },
+      { body: goodVideo },
+    ])
     const task = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
     const result = await flush(task.run({ ...config, dryRun: false }))
-    expect(http.urls).toHaveLength(10)
+    expect(http.urls).toHaveLength(11)
+    expect(http.urls[0]).toContain('id=cached')
     expect(http.urls.some(url => url.includes('Previously'))).toBe(false)
     expect(result.errors).toEqual([])
+    expect(result.warnings).toEqual([])
     expect(files.get(path.join(config.dataDir, 'exercises-generated.json'))).toContain('watch?v=cached')
   })
 })
@@ -381,6 +426,14 @@ describe('current-run maintenance reporting', () => {
     expect(() => buildSummary(incomplete, environment)).toThrow('does not match')
   })
 
+  it('rejects totals that omit task warnings', () => {
+    const { buildSummary } = loadModule('summary.cjs', { buildSummary: missingSummary }, { fs: {} }).exports
+    const incomplete = report()
+    incomplete.tasks['exercise-registry'].warnings = ['YouTube video checks skipped']
+    incomplete.summary.totalWarnings = 0
+    expect(() => buildSummary(incomplete, environment)).toThrow('warning total does not match')
+  })
+
   it('fails on returned task errors but still runs later tasks and writes the current report', async () => {
     const { fs, files } = memoryFiles()
     fs.readdirSync.mockReturnValue(['i18n.cjs', 'exercise.cjs'])
@@ -494,6 +547,44 @@ describe('current-run maintenance reporting', () => {
     await task.exports.main({ ...config, dryRun: false })
     expect(task.processState.exitCode).toBe(0)
     expect(files.get(path.join(config.dataDir, 'maintenance-report.json'))).toContain('"totalErrors": 0')
+  })
+
+  it('passes the run with a named warning when the YouTube provider rejects the key', async () => {
+    const { fs, files } = memoryFiles()
+    fs.readdirSync.mockReturnValue(['exercise.cjs'])
+    const http = httpFixture([invalidKey])
+    const exerciseTask = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
+    const task = loadModule('maintain.cjs', { main: missingMain }, {
+      fs, [path.join(maintenanceDir, 'tasks', 'exercise.cjs')]: exerciseTask,
+    })
+    await flush(task.exports.main({ ...config, dryRun: false }))
+    expect(task.processState.exitCode).toBe(0)
+    const saved: Report = JSON.parse(files.get(path.join(config.dataDir, 'maintenance-report.json')) || '{}')
+    expect(saved.summary).toMatchObject({ totalErrors: 0, totalWarnings: 1, totalProviderUnavailable: 10 })
+    expect(saved.tasks['exercise-registry'].warnings).toEqual([expect.stringContaining('API_KEY_INVALID')])
+    const { buildSummary } = loadModule('summary.cjs', { buildSummary: missingSummary }, { fs: {} }).exports
+    const message = buildSummary(saved, environment)
+    expect(message).toContain('0 errors, 1 warning')
+    expect(message).toContain('10 skipped: provider unavailable')
+    expect(message).toContain('API_KEY_INVALID')
+  })
+
+  it('fails the run when the working YouTube provider reports a broken video link', async () => {
+    const { fs, files } = memoryFiles([{ id: 'fixture-broken', nameEn: 'Broken drill', descEn: 'Fixture instructions' }])
+    files.set(path.join(config.dataDir, 'exercise-videos.json'), JSON.stringify({
+      'fixture-broken': { videoUrl: 'https://www.youtube.com/watch?v=gone0000000' },
+    }))
+    fs.readdirSync.mockReturnValue(['exercise.cjs'])
+    const http = httpFixture([{ body: { items: [] } }])
+    const exerciseTask = loadModule('tasks/exercise-registry.cjs', { run: missingTask }, { fs, https: http.client }).exports
+    const task = loadModule('maintain.cjs', { main: missingMain }, {
+      fs, [path.join(maintenanceDir, 'tasks', 'exercise.cjs')]: exerciseTask,
+    })
+    await flush(task.exports.main({ ...config, dryRun: false }))
+    expect(task.processState.exitCode).toBe(1)
+    const saved: Report = JSON.parse(files.get(path.join(config.dataDir, 'maintenance-report.json')) || '{}')
+    expect(saved.summary).toMatchObject({ totalErrors: 1, totalWarnings: 0, totalProviderUnavailable: 0 })
+    expect(saved.tasks['exercise-registry'].errors).toEqual([expect.stringContaining('Broken video link for fixture-broken')])
   })
 })
 
