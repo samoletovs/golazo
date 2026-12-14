@@ -1,0 +1,6 @@
+{
+    "python.analysis.exclude": [
+        "docs/design-evidence"
+    ],
+    "python.terminal.useEnvFile": true
+}

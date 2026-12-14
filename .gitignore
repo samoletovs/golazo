@@ -27,4 +27,5 @@ playwright-report/
 __pycache__/
 
 # IDE
-.vscode/
+**/.vscode/*
+!/.vscode/settings.json
