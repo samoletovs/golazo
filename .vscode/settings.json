@@ -1,8 +1,6 @@
 {
     "python.analysis.exclude": [
-        "**/node_modules",
-        "**/__pycache__",
-        "**/.*",
         "docs/design-evidence"
-    ]
+    ],
+    "python.terminal.useEnvFile": true
 }
