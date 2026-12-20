@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-13T20:46:09.960Z",
-  "runId": "49161629312",
+  "generatedAt": "2026-12-20T11:29:47.906Z",
+  "runId": "50619275244",
   "runAttempt": "1",
-  "sourceSha": "bcf8e6ebbd32a36dab5f5c086844526fa2f3f927",
+  "sourceSha": "afb9816cef30540265835dcf80b359e91a412b8a",
   "mode": "live",
-  "elapsedSeconds": 13.7,
+  "elapsedSeconds": 11.7,
   "discoveryCount": 127,
   "tasks": {
     "federation-scanner": {
-      "added": 19,
+      "added": 0,
       "updated": 0,
       "skipped": 0,
       "errors": [],
@@ -37,9 +37,9 @@
       "skipped": 0,
       "errors": [],
       "warnings": [
-        "YouTube video checks skipped for 94 exercises (provider unavailable): YouTube API: API_KEY_INVALID (HTTP 400) — replace the YOUTUBE_API_KEY GitHub Actions secret with a valid YouTube Data API v3 key. Video-link validation and enrichment are paused until the YouTube API works again."
+        "YouTube video checks skipped for 104 exercises (provider unavailable): YouTube API: API_KEY_INVALID (HTTP 400) — replace the YOUTUBE_API_KEY GitHub Actions secret with a valid YouTube Data API v3 key. Video-link validation and enrichment are paused until the YouTube API works again."
       ],
-      "providerUnavailable": 94
+      "providerUnavailable": 104
     },
     "content": {
       "added": 0,
@@ -59,11 +59,11 @@
     }
   },
   "summary": {
-    "totalAdded": 29,
+    "totalAdded": 10,
     "totalUpdated": 63,
     "totalSkipped": 0,
     "totalErrors": 0,
     "totalWarnings": 1,
-    "totalProviderUnavailable": 94
+    "totalProviderUnavailable": 104
   }
 }

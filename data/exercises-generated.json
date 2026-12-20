@@ -951,5 +951,192 @@
     "methodology": "uefa",
     "source": "generated",
     "createdAt": "2026-12-13T20:46:09.956Z"
+  },
+  {
+    "id": "gen-phys-strength-d3",
+    "nameKey": "ex.gen.gen-phys-strength-d3",
+    "descriptionKey": "ex.gen.gen-phys-strength-d3.desc",
+    "nameEn": "Strength — Advanced",
+    "descEn": "Practice strength for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "strength",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-power-d1",
+    "nameKey": "ex.gen.gen-phys-power-d1",
+    "descriptionKey": "ex.gen.gen-phys-power-d1.desc",
+    "nameEn": "Power — Beginner",
+    "descEn": "Practice power for 5 minutes. 10 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "power",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-power-d2",
+    "nameKey": "ex.gen.gen-phys-power-d2",
+    "descriptionKey": "ex.gen.gen-phys-power-d2.desc",
+    "nameEn": "Power — Intermediate",
+    "descEn": "Practice power for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "power",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-power-d3",
+    "nameKey": "ex.gen.gen-phys-power-d3",
+    "descriptionKey": "ex.gen.gen-phys-power-d3.desc",
+    "nameEn": "Power — Advanced",
+    "descEn": "Practice power for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "power",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-reaction-d1",
+    "nameKey": "ex.gen.gen-phys-reaction-d1",
+    "descriptionKey": "ex.gen.gen-phys-reaction-d1.desc",
+    "nameEn": "Reaction — Beginner",
+    "descEn": "Practice reaction for 5 minutes. 10 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "reaction",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-reaction-d2",
+    "nameKey": "ex.gen.gen-phys-reaction-d2",
+    "descriptionKey": "ex.gen.gen-phys-reaction-d2.desc",
+    "nameEn": "Reaction — Intermediate",
+    "descEn": "Practice reaction for 10 minutes. 20 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "reaction",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-phys-reaction-d3",
+    "nameKey": "ex.gen.gen-phys-reaction-d3",
+    "descriptionKey": "ex.gen.gen-phys-reaction-d3.desc",
+    "nameEn": "Reaction — Advanced",
+    "descEn": "Practice reaction for 15 minutes. 30 reps per set. Based on UEFA youth development.",
+    "category": "physical",
+    "subSkill": "reaction",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "uefa",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-tact-decisionMaking-d1",
+    "nameKey": "ex.gen.gen-tact-decisionMaking-d1",
+    "descriptionKey": "ex.gen.gen-tact-decisionMaking-d1.desc",
+    "nameEn": "Decision Making — Beginner",
+    "descEn": "Practice decision making for 5 minutes. 10 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "decisionMaking",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-tact-decisionMaking-d2",
+    "nameKey": "ex.gen.gen-tact-decisionMaking-d2",
+    "descriptionKey": "ex.gen.gen-tact-decisionMaking-d2.desc",
+    "nameEn": "Decision Making — Intermediate",
+    "descEn": "Practice decision making for 10 minutes. 20 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "decisionMaking",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-tact-decisionMaking-d3",
+    "nameKey": "ex.gen.gen-tact-decisionMaking-d3",
+    "descriptionKey": "ex.gen.gen-tact-decisionMaking-d3.desc",
+    "nameEn": "Decision Making — Advanced",
+    "descEn": "Practice decision making for 15 minutes. 30 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "decisionMaking",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-20T11:29:47.895Z"
   }
 ]
