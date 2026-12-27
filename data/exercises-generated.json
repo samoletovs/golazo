@@ -1138,5 +1138,193 @@
     "methodology": "horstWein",
     "source": "generated",
     "createdAt": "2026-12-20T11:29:47.895Z"
+  },
+  {
+    "id": "gen-tact-positioning-d1",
+    "nameKey": "ex.gen.gen-tact-positioning-d1",
+    "descriptionKey": "ex.gen.gen-tact-positioning-d1.desc",
+    "nameEn": "Positioning — Beginner",
+    "descEn": "Practice positioning for 5 minutes. 10 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "positioning",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-positioning-d2",
+    "nameKey": "ex.gen.gen-tact-positioning-d2",
+    "descriptionKey": "ex.gen.gen-tact-positioning-d2.desc",
+    "nameEn": "Positioning — Intermediate",
+    "descEn": "Practice positioning for 10 minutes. 20 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "positioning",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-positioning-d3",
+    "nameKey": "ex.gen.gen-tact-positioning-d3",
+    "descriptionKey": "ex.gen.gen-tact-positioning-d3.desc",
+    "nameEn": "Positioning — Advanced",
+    "descEn": "Practice positioning for 15 minutes. 30 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "positioning",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-pressing-d1",
+    "nameKey": "ex.gen.gen-tact-pressing-d1",
+    "descriptionKey": "ex.gen.gen-tact-pressing-d1.desc",
+    "nameEn": "Pressing — Beginner",
+    "descEn": "Practice pressing for 5 minutes. 10 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "pressing",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-pressing-d2",
+    "nameKey": "ex.gen.gen-tact-pressing-d2",
+    "descriptionKey": "ex.gen.gen-tact-pressing-d2.desc",
+    "nameEn": "Pressing — Intermediate",
+    "descEn": "Practice pressing for 10 minutes. 20 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "pressing",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-pressing-d3",
+    "nameKey": "ex.gen.gen-tact-pressing-d3",
+    "descriptionKey": "ex.gen.gen-tact-pressing-d3.desc",
+    "nameEn": "Pressing — Advanced",
+    "descEn": "Practice pressing for 15 minutes. 30 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "pressing",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly",
+      "cones"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-vision-d1",
+    "nameKey": "ex.gen.gen-tact-vision-d1",
+    "descriptionKey": "ex.gen.gen-tact-vision-d1.desc",
+    "nameEn": "Vision — Beginner",
+    "descEn": "Practice vision for 5 minutes. 10 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "vision",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-vision-d2",
+    "nameKey": "ex.gen.gen-tact-vision-d2",
+    "descriptionKey": "ex.gen.gen-tact-vision-d2.desc",
+    "nameEn": "Vision — Intermediate",
+    "descEn": "Practice vision for 10 minutes. 20 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "vision",
+    "difficulty": 3,
+    "durationMinutes": 10,
+    "equipment": [
+      "ballOnly",
+      "wall"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-vision-d3",
+    "nameKey": "ex.gen.gen-tact-vision-d3",
+    "descriptionKey": "ex.gen.gen-tact-vision-d3.desc",
+    "nameEn": "Vision — Advanced",
+    "descEn": "Practice vision for 15 minutes. 30 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "vision",
+    "difficulty": 4,
+    "durationMinutes": 15,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
+  },
+  {
+    "id": "gen-tact-transitions-d1",
+    "nameKey": "ex.gen.gen-tact-transitions-d1",
+    "descriptionKey": "ex.gen.gen-tact-transitions-d1.desc",
+    "nameEn": "Transitions — Beginner",
+    "descEn": "Practice transitions for 5 minutes. 10 reps per set. Based on Horst Wein small-sided games.",
+    "category": "tactical",
+    "subSkill": "transitions",
+    "difficulty": 2,
+    "durationMinutes": 5,
+    "equipment": [
+      "ballOnly"
+    ],
+    "positions": [],
+    "methodology": "horstWein",
+    "source": "generated",
+    "createdAt": "2026-12-27T12:31:21.867Z"
   }
 ]
